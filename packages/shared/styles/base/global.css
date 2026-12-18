@@ -175,3 +175,10 @@ html:not(.anim-ready) [style*="fade-up"] {
 .st-rowcard:hover { border-color: var(--border-strong) !important; box-shadow: var(--shadow-hover) !important; transform: translateY(-1px); }
 .st-clickrow { transition: background 0.15s ease; cursor: pointer; }
 .st-clickrow:hover { background: var(--brand-tint-05) !important; }
+
+/* Logo: the MK3 wordmark artwork is white (made for dark backgrounds). On the
+   light theme the lettering vanished and only the shield showed, so swap in
+   the navy-lettered copy everywhere the logo appears. */
+html[data-theme="light"] img[src*="Logo Transparent MK3"] {
+  content: url('../img/shieldtech-logo-dark.png');
+}

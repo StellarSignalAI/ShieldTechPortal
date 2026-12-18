@@ -98,3 +98,51 @@ body {
   .m-app-shell > :is(nav, footer):last-of-type { padding-bottom: 0 !important; max-width: none; }
   .m-app-shell > nav:last-of-type { min-height: var(--m-nav-h, 62px); }
 }
+
+/* ── Phones: stack fixed side-panel layouts ──
+   Screens written for desktop use "300px 1fr" / "1fr 320px" two-column
+   grids. On a phone the flexible column collapsed to a sliver (Security
+   Score, Drill, Messages…). Below 640px they become a single column. */
+@media (max-width: 640px) {
+  [style*="grid-template-columns: 180px 1fr"],
+  [style*="grid-template-columns: 1fr 180px"],
+  [style*="grid-template-columns: 200px 1fr"],
+  [style*="grid-template-columns: 1fr 200px"],
+  [style*="grid-template-columns: 220px 1fr"],
+  [style*="grid-template-columns: 1fr 220px"],
+  [style*="grid-template-columns: 240px 1fr"],
+  [style*="grid-template-columns: 1fr 240px"],
+  [style*="grid-template-columns: 250px 1fr"],
+  [style*="grid-template-columns: 1fr 250px"],
+  [style*="grid-template-columns: 260px 1fr"],
+  [style*="grid-template-columns: 1fr 260px"],
+  [style*="grid-template-columns: 280px 1fr"],
+  [style*="grid-template-columns: 1fr 280px"],
+  [style*="grid-template-columns: 300px 1fr"],
+  [style*="grid-template-columns: 1fr 300px"],
+  [style*="grid-template-columns: 320px 1fr"],
+  [style*="grid-template-columns: 1fr 320px"],
+  [style*="grid-template-columns: 340px 1fr"],
+  [style*="grid-template-columns: 1fr 340px"],
+  [style*="grid-template-columns: 360px 1fr"],
+  [style*="grid-template-columns: 1fr 360px"],
+  [style*="grid-template-columns: 380px 1fr"],
+  [style*="grid-template-columns: 1fr 380px"],
+  [style*="grid-template-columns: 400px 1fr"],
+  [style*="grid-template-columns: 1fr 400px"],
+  [style*="grid-template-columns: 1.2fr 1fr;"],
+  [style*="grid-template-columns: 1.3fr 1fr;"],
+  [style*="grid-template-columns: 1.4fr 1fr;"],
+  [style*="grid-template-columns: 1.5fr 1fr;"],
+  [style*="grid-template-columns: 1.6fr 1fr;"],
+  [style*="grid-template-columns: 2fr 1fr;"],
+  [style*="grid-template-columns: 3fr 2fr;"],
+  [style*="grid-template-columns: 1fr 1.2fr;"],
+  [style*="grid-template-columns: 1fr 1.3fr;"],
+  [style*="grid-template-columns: 1fr 1.4fr;"],
+  [style*="grid-template-columns: 1fr 1.5fr;"],
+  [style*="grid-template-columns: 1fr 2fr;"],
+  [style*="grid-template-columns: 2fr 3fr;"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

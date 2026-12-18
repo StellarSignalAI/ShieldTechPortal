@@ -86,10 +86,16 @@ function PortalMessagesScreen() {
   React.useEffect(() => { if (!chat) return; return chat.subscribe(() => refresh()); }, [chat, refresh]);
   React.useEffect(() => { if (window.__shieldMsgFocus) { setSel(window.__shieldMsgFocus); window.__shieldMsgFocus = null; } }, []);
   const active = threads.find(t => t.threadId === sel);
+  /* Phones: one pane at a time (list → conversation with a back link) instead
+     of a squeezed second column. */
+  const [narrow, setNarrow] = React.useState(() => window.innerWidth < 700);
+  React.useEffect(() => { const h = () => setNarrow(window.innerWidth < 700); window.addEventListener('resize', h); return () => window.removeEventListener('resize', h); }, []);
+  const showList = !narrow || !active;
+  const showThread = !narrow || !!active;
 
   return (
-    <div data-screen-label="Messages" style={{ display: 'flex', gap: 12, height: 'var(--msg-h, calc(100vh - 96px))', minHeight: 420 }}>
-      <div className="glass" style={{ width: 300, flexShrink: 0, borderRadius: 12, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div data-screen-label="Messages" style={{ display: 'flex', gap: 12, height: 'var(--msg-h, calc(100vh - 96px))', minHeight: narrow ? 0 : 420 }}>
+      {showList && <div className="glass" style={{ width: narrow ? '100%' : 300, flexShrink: 0, borderRadius: 12, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--border-subtle)', fontSize: 14, fontWeight: 600 }}>Messages</div>
         <div style={{ overflowY: 'auto', flex: 1 }}>
           {threads.length === 0 && <div style={{ padding: 18, fontSize: 12, color: 'var(--text-low)', lineHeight: 1.5 }}>No conversations yet. Field techs' messages land here, and you can reply from any technician's card on the Dispatch map.</div>}
@@ -103,12 +109,13 @@ function PortalMessagesScreen() {
             </button>
           ))}
         </div>
-      </div>
-      <div className="glass" style={{ flex: 1, borderRadius: 12, overflow: 'hidden', minWidth: 0 }}>
-        {active
+      </div>}
+      {showThread && <div className="glass" style={{ flex: 1, borderRadius: 12, overflow: 'hidden', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        {narrow && active && <button onClick={() => setSel(null)} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', color: 'var(--brand)', fontSize: 13, padding: '10px 14px 0', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>← All conversations</button>}
+        <div style={{ flex: 1, minHeight: 0 }}>{active
           ? <ChatThread threadId={active.threadId} title={active.name || 'Technician'} subtitle="Dispatch conversation" emptyHint="Start the conversation with this technician." />
-          : <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-low)', fontSize: 13 }}>Select a conversation</div>}
-      </div>
+          : <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-low)', fontSize: 13 }}>Select a conversation</div>}</div>
+      </div>}
     </div>
   );
 }

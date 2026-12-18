@@ -302,11 +302,13 @@ function TechApp() {
   // Restore the last screen on refresh/relaunch (device-local).
   React.useEffect(() => {
     const s = window.savedScreen('tech', null);
-    if (s && s !== 'job-detail' && s !== (t.view || 'today')) setTweak('view', s);
+    // job-detail / request need in-memory context (the job or the request) that
+    // a refresh loses — restoring them showed "Request not found". Land on Today.
+    if (s && !['job-detail', 'request'].includes(s) && s !== (t.view || 'today')) setTweak('view', s);
   }, []);
   const rawTab = t.view || 'today';
   // job-detail needs a selected job; fall back to today on fresh load
-  const tab = rawTab === 'job-detail' && !selectedJob ? 'today' : rawTab;
+  const tab = (rawTab === 'job-detail' && !selectedJob) || (rawTab === 'request' && !ctx) ? 'today' : rawTab;
   const setTab = (v) => { setTweak('view', v); window.saveScreen('tech', v); };
 
   /* Home is the Dial (tech-dial.jsx); the list view lives under More → All Jobs. */
