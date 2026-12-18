@@ -20,7 +20,10 @@ body {
   position: relative;
   width: 100%;
   height: 100%;
-  margin: 0;
+  /* auto side margins: keeps the tablet/desktop device frame centred (a plain
+     0 here overrode mobile.css and pinned the frame to the left edge while
+     the tab bar stayed centred). No effect when body is full width. */
+  margin: 0 auto;
   overflow: hidden;
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;

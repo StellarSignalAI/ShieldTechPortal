@@ -96,7 +96,7 @@ function MSheet({ title, onClose, children }) {
   const sheet = (
     <>
       <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 4000, backdropFilter: 'blur(3px)' }}></div>
-      <div onFocusCapture={onFocusField} style={{ position: 'fixed', left: 0, right: 0, margin: '0 auto', bottom: vv.bottom, width: '100%', maxWidth: 430, maxHeight: Math.round(vv.h * 0.9), zIndex: 4001, background: 'var(--modal, #0d1420)', border: '1px solid var(--border-strong)', borderBottom: 'none', borderRadius: '18px 18px 0 0', display: 'flex', flexDirection: 'column', animation: 'fade-up 0.22s ease both', boxShadow: '0 -16px 50px rgba(0,0,0,0.6)', transition: 'bottom 0.15s ease' }}>
+      <div onFocusCapture={onFocusField} style={{ position: 'fixed', left: 0, right: 0, margin: '0 auto', bottom: vv.bottom, width: '100%', maxWidth: 'var(--m-frame, 460px)', maxHeight: Math.round(vv.h * 0.9), zIndex: 4001, background: 'var(--modal, #0d1420)', border: '1px solid var(--border-strong)', borderBottom: 'none', borderRadius: '18px 18px 0 0', display: 'flex', flexDirection: 'column', animation: 'fade-up 0.22s ease both', boxShadow: '0 -16px 50px rgba(0,0,0,0.6)', transition: 'bottom 0.15s ease' }}>
         <div style={{ padding: '10px 18px 0', flexShrink: 0 }}>
           <div style={{ width: 38, height: 4, borderRadius: 2, background: 'rgba(148,163,184,0.3)', margin: '0 auto 10px' }}></div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>

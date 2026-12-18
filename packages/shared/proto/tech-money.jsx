@@ -97,7 +97,7 @@ function TmSheet({ title, onClose, children, tall }) {
   const sheet = (
     <React.Fragment>
       <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 4000, backdropFilter: 'blur(3px)' }} />
-      <div style={{ position: 'fixed', left: 0, right: 0, margin: '0 auto', bottom: vv.bottom, width: '100%', maxWidth: 430, maxHeight: Math.round(vv.h * (tall ? 0.96 : 0.9)), zIndex: 4001, background: 'var(--modal, #0d1420)', border: '1px solid var(--border-strong)', borderBottom: 'none', borderRadius: '20px 20px 0 0', display: 'flex', flexDirection: 'column', boxShadow: '0 -16px 50px rgba(0,0,0,0.6)', color: 'var(--text-high)' }}>
+      <div style={{ position: 'fixed', left: 0, right: 0, margin: '0 auto', bottom: vv.bottom, width: '100%', maxWidth: 'var(--m-frame, 460px)', maxHeight: Math.round(vv.h * (tall ? 0.96 : 0.9)), zIndex: 4001, background: 'var(--modal, #0d1420)', border: '1px solid var(--border-strong)', borderBottom: 'none', borderRadius: '20px 20px 0 0', display: 'flex', flexDirection: 'column', boxShadow: '0 -16px 50px rgba(0,0,0,0.6)', color: 'var(--text-high)' }}>
         <div style={{ padding: '10px 18px 0', flexShrink: 0 }}>
           <div style={{ width: 38, height: 4, borderRadius: 2, background: 'var(--border-strong)', margin: '0 auto 10px' }} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
