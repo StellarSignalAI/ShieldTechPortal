@@ -54,6 +54,21 @@ const SCREEN_COMPONENTS = {
   'portal-settings': 'AdminSettingsScreen',
 };
 
+/* Old / retired screen ids that menus, search or saved links can still send.
+   Without this they fell through to the legacy DashboardScreen (wrong page).
+   id → [screen, optional sub page]. */
+const SCREEN_ALIASES = {
+  dashboard: ['custom-dashboard'],
+  sitescan: ['survey-cloud'],
+  inventory: ['purchase-orders', 'inventory'],
+  topology: ['cameras', 'network'],
+  warroom: ['cameras', 'alerts'],
+  floorplan: ['cameras', 'sites'],
+  anomaly: ['cameras', 'alerts'],
+  timeline: ['customers-list'],
+  hermes: ['shieldtech-ai'],
+};
+
 function MissingScreen({ id }) {
   return (
     <div className="glass" style={{ padding: 32, margin: 32, textAlign: 'center' }}>
@@ -70,7 +85,9 @@ function MissingScreen({ id }) {
 function screenFromHash() {
   let h = window.location.hash.replace(/^#\/?/, '');
   const [head, sub] = h.split('/');
-  h = head === 'hermes' ? 'shieldtech-ai' : head; // legacy alias
+  h = head;
+  let alias = SCREEN_ALIASES[h];
+  if (alias) { h = alias[0]; if (!sub && alias[1]) window.__navSub = { screen: h, sub: alias[1] }; }
   if (!SCREEN_LIST.includes(h)) return null;
   if (sub) window.__navSub = { screen: h, sub };
   return h;
@@ -108,6 +125,8 @@ function App() {
   }, []);
 
   const handleNav = (id, sub) => {
+    const alias = SCREEN_ALIASES[id];
+    if (alias) { id = alias[0]; sub = sub || alias[1]; }
     if (sub) { if (id === 'finance') window.__qboParams = { ...(window.__qboParams || {}), financeTab: sub }; window.navSubSet && window.navSubSet(id, sub, 'nav'); }
     setTweak('screen', id);
   };

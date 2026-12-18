@@ -7,7 +7,7 @@
 function ssPortal(node) {
   return (window.ReactDOM && window.ReactDOM.createPortal) ? window.ReactDOM.createPortal(node, document.body) : node;
 }
-const ssOverlay = { position: 'fixed', inset: 0, maxWidth: 430, margin: '0 auto', zIndex: 3000, paddingBottom: 'env(safe-area-inset-bottom, 0px)', boxSizing: 'border-box', background: '#04070c', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-body)' };
+const ssOverlay = { position: 'fixed', inset: 0, maxWidth: 'var(--m-frame, 460px)', margin: '0 auto', zIndex: 3000, paddingBottom: 'env(safe-area-inset-bottom, 0px)', boxSizing: 'border-box', background: '#04070c', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-body)' };
 
 /* ── simulated passthrough (fallback when camera unavailable/denied) ── */
 function SSFakeFeed() {

@@ -16,8 +16,10 @@ function LoginScreen() {
   const F = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, monospace";
   const SCR = 'var(--canvas)', CARD = 'var(--card)';
-  const BORDER = 'rgba(255,255,255,0.08)', BORDER_STRONG = 'rgba(255,255,255,0.16)';
-  const FG = '#FAFAFB', FG2 = '#A1A0A6', FG3 = '#656365';
+  /* Theme tokens (were hard-coded dark-theme whites, which made the Google and
+     passkey buttons white-on-white on the light login card). */
+  const BORDER = 'var(--border-subtle)', BORDER_STRONG = 'var(--border-strong)';
+  const FG = 'var(--text-high)', FG2 = 'var(--text-mid)', FG3 = 'var(--text-low)';
   const ACCENT = 'var(--brand)', ACCENT_HOVER = 'var(--brand-hover)', ACCENT_GLOW = 'rgba(var(--brand-rgb),0.55)';
 
   const toast = (msg, type) => {
@@ -95,7 +97,7 @@ function LoginScreen() {
   const onInFocus = (e) => { e.target.style.borderColor = ACCENT; e.target.style.boxShadow = `0 0 0 3px rgba(var(--brand-rgb),0.18)`; };
   const onInBlur = (e) => { e.target.style.borderColor = BORDER_STRONG; e.target.style.boxShadow = 'none'; };
   const secondaryBtn = {
-    width: '100%', padding: '12px', background: 'rgba(255,255,255,0.04)',
+    width: '100%', padding: '12px', background: 'var(--card)',
     border: `1px solid ${BORDER}`, borderRadius: 12, color: FG,
     fontSize: 13, fontWeight: 500, cursor: 'pointer', fontFamily: F,
     transition: 'border-color 0.16s ease, background 0.16s ease',
@@ -192,16 +194,16 @@ function LoginScreen() {
           </div>
 
           <button onClick={handleGoogle} style={{ ...secondaryBtn, animation: 'fade-up 0.5s ease 0.48s both' }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = BORDER_STRONG; e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = BORDER; e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = BORDER_STRONG; e.currentTarget.style.background = 'rgba(var(--brand-rgb),0.06)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = BORDER; e.currentTarget.style.background = 'var(--card)'; }}
           >
             <svg width="15" height="15" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
             Continue with Google
           </button>
 
           <button onClick={handlePasskey} style={{ ...secondaryBtn, animation: 'fade-up 0.5s ease 0.49s both' }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = BORDER_STRONG; e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = BORDER; e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = BORDER_STRONG; e.currentTarget.style.background = 'rgba(var(--brand-rgb),0.06)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = BORDER; e.currentTarget.style.background = 'var(--card)'; }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 18v3h3l7.5-7.5"/><circle cx="16.5" cy="7.5" r="4.5"/><path d="M12.5 11.5 15 14"/></svg>
             Sign in with a passkey

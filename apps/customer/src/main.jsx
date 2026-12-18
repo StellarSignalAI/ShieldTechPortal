@@ -335,7 +335,9 @@ function CustomerPortalApp() {
         background: 'var(--card)', flexShrink: 0, overflowX: 'auto', scrollbarWidth: 'thin'
       }}>
         {CUST_TABS.map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)} style={{
+          <button key={t.id} onClick={() => setTab(t.id)}
+            ref={el => { if (el && activeTab === t.id) { try { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch { /* old browsers */ } } }}
+            style={{
             padding: '10px 13px', display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0,
             background: 'none', border: 'none', borderBottom: activeTab === t.id ? '2px solid var(--brand)' : '2px solid transparent',
             color: activeTab === t.id ? 'var(--brand)' : 'var(--text-low)',
